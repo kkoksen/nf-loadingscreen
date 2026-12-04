@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- nf-loadingscreen by NOTFOUND STUDIOS - https://notfoundstudio.dev - see LICENSE -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loading</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<video id="bg" loop playsinline preload="auto"></video>
+<div class="shade"></div>
+
+<header class="top">
+  <div class="brand">
+    <span class="brand-name" id="name"></span>
+  </div>
+  <button class="sound" id="sound" type="button" tabindex="-1" aria-pressed="true">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound-label" id="soundLabel"></span>
+    <kbd id="soundKey"></kbd>
+  </button>
+</header>
+
+<footer class="bottom">
+  <div class="meter">
+    <div class="meter-row">
+      <div class="readout">
+        <span class="status" id="status"></span>
+        <span class="pct"><b id="pct">0</b><u>%</u></span>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="fill" id="fill"></div>
+      <div class="head" id="head"></div>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
