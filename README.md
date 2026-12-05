@@ -40,12 +40,15 @@ Everything lives in [`html/config.js`](html/config.js).
 | `name` | Text shown top left |
 | `logo` | Optional image next to the name (empty = text only) |
 | `video` | `.mp4` (H.264 + AAC) or `.webm` (VP9 + Opus) |
+| `music` | Optional separate audio file (`.mp3`, `.ogg` or `.webm`). The video is muted and this plays instead |
 | `volume` | Start volume, `0.0` to `1.0` |
 | `text` | All interface strings, translate them here |
 
 ### No sound?
 
-The audio codec is probably unsupported (AC3, DTS or E-AC3 are common in downloaded videos). Re-encode the audio, the video stays untouched:
+Most often the video file has **no audio track**. Tools like `yt-dlp` download video and audio as two separate files, and the video-only one is silent. Either set `music` in `config.js` to the audio file, or merge them.
+
+Otherwise the audio codec is probably unsupported (AC3, DTS or E-AC3 are common in downloaded videos). Re-encode the audio, the video stays untouched:
 
 ```
 ffmpeg -i in.mp4 -c:v copy -c:a aac -b:a 192k -ac 2 bg.mp4

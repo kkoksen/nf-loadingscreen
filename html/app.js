@@ -6,6 +6,11 @@ const video = $('bg');
 const btn = $('sound');
 const T = CONFIG.text;
 
+// The music comes from the video itself, or from a separate file (CONFIG.music) when the
+// video has no audio track. `out` is whichever element makes the sound.
+const out = CONFIG.music ? new Audio(CONFIG.music) : video;
+if (CONFIG.music) { out.loop = true; video.muted = true; }
+
 $('name').textContent = CONFIG.name;
 $('soundKey').textContent = T.key;
 $('status').textContent = T.loading;
@@ -21,7 +26,7 @@ if (CONFIG.logo) {
 let soundOn = true; // always starts on; Space toggles
 
 function renderSound() {
-  video.muted = !soundOn;
+  out.muted = !soundOn;
   btn.classList.toggle('off', !soundOn);
   btn.setAttribute('aria-pressed', String(soundOn));
   $('soundLabel').textContent = soundOn ? T.soundOn : T.soundOff;
@@ -30,21 +35,22 @@ function renderSound() {
 function setSound(on) {
   soundOn = on;
   renderSound();
-  if (on && video.paused) video.play().catch(() => {});
+  if (on && out.paused) out.play().catch(() => {});
 }
 
-video.volume = CONFIG.volume;
+out.volume = CONFIG.volume;
 video.src = CONFIG.video;
 video.addEventListener('canplay', () => video.classList.add('on'), { once: true });
 video.addEventListener('error', () => video.classList.remove('on'));
 renderSound();
 
-video.play().catch(() => {
+out.play().catch(() => {
   // autoplay with audio blocked: fall back to muted playback, user can unmute
   soundOn = false;
   renderSound();
-  video.play().catch(() => {});
+  out.play().catch(() => {});
 });
+if (out !== video) video.play().catch(() => {});
 
 btn.addEventListener('click', () => { setSound(!soundOn); btn.blur(); });
 window.addEventListener('keydown', (e) => {
@@ -86,8 +92,8 @@ window.addEventListener('message', (e) => {
 function fadeOut() {
   document.body.classList.add('out');
   const t = setInterval(() => {
-    video.volume = Math.max(0, video.volume - CONFIG.volume / 8);
-    if (video.volume === 0) clearInterval(t);
+    out.volume = Math.max(0, out.volume - CONFIG.volume / 8);
+    if (out.volume === 0) clearInterval(t);
   }, 100);
 }
 
